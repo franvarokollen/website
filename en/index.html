@@ -885,14 +885,6 @@
   @media(max-width:640px){.form-row{grid-template-columns:1fr}}
 
 
-  /* ===== PARTNER BANNER ===== */
-  .partner-banner{background:var(--red);color:#fff;position:sticky;top:72px;z-index:49;border-bottom:1px solid rgba(0,0,0,0.15)}
-  .partner-banner-link{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 48px 11px 20px;font-size:14px;font-weight:700;color:#fff;text-align:center;text-decoration:none;transition:background .15s}
-  .partner-banner-link:hover{background:#B91C1C}
-  .partner-banner-link .banner-pill{display:inline-flex;align-items:center;background:#fff;color:var(--red);border-radius:20px;padding:3px 14px;font-size:12px;font-weight:800;white-space:nowrap}
-  .partner-banner-dismiss{position:absolute;right:0;top:0;bottom:0;color:rgba(255,255,255,0.85);font-size:18px;padding:0 16px;cursor:pointer;background:rgba(0,0,0,0.2);border:none;border-left:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;transition:background .15s}
-  .partner-banner-dismiss:hover{background:rgba(0,0,0,0.35);color:#fff}
-  @media (max-width:640px){.partner-banner-link{font-size:13px;padding:10px 44px 10px 14px;flex-wrap:wrap;gap:6px}}
 </style>
 </head>
 <body>
@@ -926,14 +918,6 @@
   </div>
 </header>
 
-<!-- ============ PARTNER BANNER ============ -->
-<div class="partner-banner" id="partnerBanner">
-  <a class="partner-banner-link" href="/en/partner-schools">
-    <span data-i18n="banner.text">15 schools get the chance to shape <span translate=no class=notranslate>Frånvarokollen</span> from the inside. Will you be one of them?</span>
-    <span class="banner-pill" data-i18n="banner.cta">Read more →</span>
-  </a>
-  <button class="partner-banner-dismiss" id="dismissBanner" aria-label="Stäng">×</button>
-</div>
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="container hero-inner">
@@ -1388,7 +1372,6 @@
       'hero.title':'En sjukanmälan ändrar planen. <span class="accent">Behåll kontrollen.</span>',
       'hero.lead':'<span translate=no class=notranslate>Frånvarokollen</span> samlar frånvaro, bemanning och uppföljning i ett system. Se vilka lektioner som påverkas, samordna vem som täcker upp och följ vad frånvaron innebär för personalens arbetsbelastning och skolans kostnader.',
       'hero.cta_primary':'Logga in →','hero.cta_secondary':'Anmäl intresse som partnerskola',
-      'banner.text':'15 skolor får chansen att forma <span translate=no class=notranslate>Frånvarokollen</span> från insidan. Är ni en av dem?','banner.cta':'Läs mer →',
       'hero.trust_1':'All data lagras inom EU','hero.trust_2':'Anpassat för GDPR','hero.trust_3':'Inloggning via Google & Microsoft',
       'partners.label':'Stolta över att arbeta med skolor och kommuner runt om i Sverige',
 
@@ -1465,7 +1448,6 @@
       'hero.title':'One sick call changes the plan. <span class="accent">Stay in control.</span>',
       'hero.lead':'<span translate=no class=notranslate>Frånvarokollen</span> brings absence, staffing and follow-up together in one system. See which lessons are affected, coordinate who covers, and follow what absence means for staff workload and school costs.',
       'hero.cta_primary':'Log in →','hero.cta_secondary':'Register interest as a partner school',
-      'banner.text':'15 schools get the chance to shape <span translate=no class=notranslate>Frånvarokollen</span> from the inside. Will you be one of them?','banner.cta':'Read more →',
       'hero.trust_1':'All data stored within the EU','hero.trust_2':'GDPR-aligned','hero.trust_3':'Sign in with Google & Microsoft',
       'partners.label':'Proud to work with schools and municipalities across Sweden',
 
@@ -1741,14 +1723,6 @@
   document.addEventListener("DOMContentLoaded", function(){
 
     var modal       = document.getElementById('waitlistModal');
-    var banner = document.getElementById('partnerBanner');
-    if(banner){
-      document.getElementById('dismissBanner').addEventListener('click', function(){
-        banner.style.display='none';
-        try{ sessionStorage.setItem('fk_partner_banner_dismissed','1'); }catch(e){}
-      });
-      try{ if(sessionStorage.getItem('fk_partner_banner_dismissed')) banner.style.display='none'; }catch(e){}
-    }
     var formBody    = document.getElementById('modalFormBody');
     var successView = document.getElementById('modalSuccess');
     var formError   = document.getElementById('formError');
