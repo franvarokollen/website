@@ -506,17 +506,17 @@ function hero(){const {l}=cur(),a=agg(scopeKs(null)),sv=L==='sv',hl=null;
 const scope=l?lanName(l):(sv?'Sverige':'Sweden');
 $('crumb').innerHTML=`<span style="color:#fff">${sv?'Sverige':'Sweden'}</span>`;
 $('heb').textContent=sv?`För rektorer i hela Sverige`:`For principals in all of Sweden`;
-$('hlead').textContent=sv?`Välj bland Sveriges ${a.n} kommuner och ${nf(a.s)} grundskolor och se hur många lektioner som behöver täckas och vad det kan kosta.`:`Pick from Sweden's ${a.n} municipalities and ${nf(a.s)} schools and see how many lessons need cover and what it could cost.`;
-if($('htag')){$('htag').textContent=sv?`Sverige · grundskola · per läsår · uppskattat`:`Sweden · compulsory school · per year · estimate`;}
+$('hlead').textContent=sv?`Välj bland Sveriges ${a.n} kommuner och ${nf(a.s)} grundskolor (åk 1–9) och se hur många lektioner som behöver täckas och vad det kan kosta.`:`Pick from Sweden's ${a.n} municipalities and ${nf(a.s)} compulsory schools (years 1–9) and see how many lessons need cover and what it could cost.`;
+if($('htag')){$('htag').textContent=sv?`Sverige · grundskola åk 1–9 · per läsår · uppskattat`:`Sweden · compulsory school yrs 1–9 · per year · estimate`;}
 if($('hCost')){$('hCost').textContent=ca()+nf(Math.round(a.les/(a.les>1e5?1000:100))*(a.les>1e5?1000:100));$('hLes').textContent=(L==='sv'?'upp till ':'up to ')+kr(a.c);$('hT').textContent=ca()+nf(Math.round(a.t/100)*100);$('hP').textContent=nf(a.p);$('hQ').textContent=pc(a.q);}
-if($('hTl')){$('hTl').textContent=sv?`lärare i ${nf(a.s)} grundskolor`:`teachers in ${nf(a.s)} schools`;$('hPl').textContent=sv?`elever i ${a.n} kommuner`:`pupils in ${a.n} municipalities`;}
+if($('hTl')){$('hTl').textContent=sv?`lärare i ${nf(a.s)} grundskolor`:`teachers in ${nf(a.s)} compulsory schools`;$('hPl').textContent=sv?`elever i ${a.n} kommuner`:`pupils in ${a.n} municipalities`;}
 $('fUrl').textContent='franvarokollen.com/vikarier'+(l?'#'+l.slug:'');
 document.title=sv?`Vikarier i ${l?l.sv:'Sveriges skolor'} – Frånvarokollen`:`Substitute cover in ${l?l.n:'Swedish schools'} – Frånvarokollen`;
 }
 function kinfo(){const {l,k}=cur(),sv=L==='sv';
-if(!k){const a=agg(scopeKs(l));$('kinfo').innerHTML=`<b>${esc(l?lanName(l):(sv?'Sverige':'Sweden'))}</b> · ${a.n} ${sv?'kommuner':'municipalities'} · ${nf(a.s)} ${sv?'skolor':'schools'} · ${nf(a.p)} ${sv?'elever':'pupils'} · ${pc(a.q)} ${sv?'behöriga':'qualified'}`;return}
+if(!k){const a=agg(scopeKs(l));$('kinfo').innerHTML=`<b>${esc(l?lanName(l):(sv?'Sverige':'Sweden'))}</b> · ${a.n} ${sv?'kommuner':'municipalities'} · ${nf(a.s)} ${sv?'grundskolor':'compulsory schools'} · ${nf(a.p)} ${sv?'elever':'pupils'} · ${pc(a.q)} ${sv?'behöriga':'qualified'}`;return}
 const own=OWNPAGE[k.n];
-$('kinfo').innerHTML=`<b>${esc(k.n)}</b> · ${k.s.length} ${sv?'skolor':'schools'} · ${nf(k.p)} ${sv?'elever':'pupils'} · ${pc(k.q)} ${sv?'behöriga':'qualified'} · ${sv?'sjukfrånvaro':'sick leave'} ${k.k!=null?pc(k.k):(sv?'ej publicerad (riktvärde '+pc(DEF)+')':'not published (guide '+pc(DEF)+')')}`+(own?` · <a href="${own}">${sv?'Kommunens egen sida →':'Municipality page →'}</a>`:'')}
+$('kinfo').innerHTML=`<b>${esc(k.n)}</b> · ${k.s.length} ${sv?'grundskolor':'compulsory schools'} · ${nf(k.p)} ${sv?'elever':'pupils'} · ${pc(k.q)} ${sv?'behöriga':'qualified'} · ${sv?'sjukfrånvaro':'sick leave'} ${k.k!=null?pc(k.k):(sv?'ej publicerad (riktvärde '+pc(DEF)+')':'not published (guide '+pc(DEF)+')')}`+(own?` · <a href="${own}">${sv?'Kommunens egen sida →':'Municipality page →'}</a>`:'')}
 function run(){
 const {l,k,sc,li,ki,si}=cur(),sv=L==='sv';
 {const none=li<0;$('rEmpty').style.display=none?'':'none';$('rBody').style.display=none?'none':''}
