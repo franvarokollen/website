@@ -334,7 +334,6 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#F8FAFF}tbody tr.sel{backgroun
 <th><button type="button" data-s="n" id="tC1"></button></th>
 <th class="n hide-m"><button type="button" data-s="p"><span class="sv">Elever</span><span class="en">Pupils</span></button></th>
 <th class="n"><button type="button" data-s="q"><span class="sv">Behöriga</span><span class="en">Qualified</span></button></th>
-<th class="n hide-m"><button type="button" data-s="k"><span class="sv">Sjukfrånvaro</span><span class="en">Sick leave</span></button></th>
 <th class="n"><button type="button" data-s="c"><span class="sv">Lektioner att täcka</span><span class="en">Lessons to cover</span></button></th>
 </tr></thead>
 <tbody id="tb"></tbody>
@@ -519,7 +518,7 @@ document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',l?+r.dat
 }
 function table(){const {l,li}=cur(),sv=L==='sv';
 let rows;
-if(!l){rows=D.map((x,i)=>{const a=agg(x.k);return{i,n:lanName(x),p:a.p,q:a.q,s:-1,c:a.les,sub:`${a.n} ${sv?'kommuner':'municipalities'}`}})}
+if(!l){rows=D.map((x,i)=>{const a=agg(x.k);return{i,n:lanName(x),p:a.p,q:a.q,s:-1,c:a.les,sub:`${a.n} ${sv?(a.n===1?'kommun':'kommuner'):(a.n===1?'municipality':'municipalities')}`}})}
 else rows=l.k.map((k,i)=>({i,n:k.n,p:k.p,q:k.q,s:k.k??-1,c:est(k.p/k.ppt,sickOf(k),2200).les,own:OWNPAGE[k.n]}));
 const key={n:'n',p:'p',q:'q',k:'s',c:'c'}[SORT];
 rows.sort((a,b)=>(key==='n'?a.n.localeCompare(b.n,'sv'):a[key]-b[key])*DIR);
@@ -528,8 +527,8 @@ $('tEb').textContent=l?(sv?'Alla kommuner i länet':'Every municipality in the c
 $('tH2').textContent=l?(sv?`Jämför ${l.k.length} kommuner i ${l.sv}`:`Compare ${l.k.length} municipalities in ${l.n}`):(sv?'Jämför Sveriges 21 län':'Compare Sweden\'s 21 counties');
 $('tP').textContent=l?(sv?'Sortera på valfri kolumn. Klicka på en kommun för att räkna på den.':'Sort by any column. Click a municipality to calculate for it.'):(sv?'Sortera på valfri kolumn. Klicka på ett län för att se dess kommuner.':'Sort by any column. Click a county to see its municipalities.');
 $('tC1').textContent=l?(sv?'Kommun':'Municipality'):(sv?'Län':'County');
-$('tNote').textContent=l?(sv?'Elever och behörighet: Skolverket/Kolada 2025. Sjukfrånvaro: Göteborgsregionen 2025, bara publicerad för dess kommuner; övriga räknas med riktvärdet 6,1 % (median av kommuners egna rapporter) och visar "–". Lektioner att täcka är vår uppskattning.':'Pupils and qualifications: Skolverket/Kolada 2025. Sick leave: Gothenburg Region 2025, only published for its members; others use the 6.1% guide figure (median of municipalities\' own reports) and show "–". Lessons to cover is our estimate.'):(sv?'Elever och behörighet: Skolverket/Kolada 2025, behörighet vägd efter elevantal. Lektioner att täcka är vår uppskattning.':'Pupils and qualifications: Skolverket/Kolada 2025, qualified share weighted by pupil numbers. Lessons to cover is our estimate.');
-$('tb').innerHTML=rows.map(r=>`<tr data-i="${r.i}" tabindex="0"><td>${esc(r.n)}${r.own?`<span class="own">${sv?'Egen sida':'Own page'}</span>`:''}${r.sub?`<span class="est2" style="display:block">${r.sub}</span>`:''}</td><td class="n hide-m">${nf(r.p)}</td><td class="n"><span class="qb"><i><span style="width:${(r.q/mx*100).toFixed(0)}%"></span></i>${pc(r.q)}</span></td><td class="n hide-m">${r.s<0?'–':pc(r.s)}</td><td class="n">${nf(r.c)}</td></tr>`).join('');
+$('tNote').textContent=l?(sv?'Elever och behörighet: Skolverket/Kolada 2025. Lektioner att täcka är vår uppskattning, se frågetecknen i kalkylen för hur vi räknar.':'Pupils and qualifications: Skolverket/Kolada 2025. Lessons to cover is our estimate; see the question marks in the calculator for how we work it out.'):(sv?'Elever och behörighet: Skolverket/Kolada 2025, behörighet vägd efter elevantal. Lektioner att täcka är vår uppskattning.':'Pupils and qualifications: Skolverket/Kolada 2025, qualified share weighted by pupil numbers. Lessons to cover is our estimate.');
+$('tb').innerHTML=rows.map(r=>`<tr data-i="${r.i}" tabindex="0"><td>${esc(r.n)}${r.own?`<span class="own">${sv?'Egen sida':'Own page'}</span>`:''}${r.sub?`<span class="est2" style="display:block">${r.sub}</span>`:''}</td><td class="n hide-m">${nf(r.p)}</td><td class="n"><span class="qb"><i><span style="width:${(r.q/mx*100).toFixed(0)}%"></span></i>${pc(r.q)}</span></td><td class="n">${nf(r.c)}</td></tr>`).join('');
 const open=document.querySelector('.tbl').classList.contains('open');$('more').style.visibility=rows.length>10?'':'hidden';
 $('more').textContent=open?(sv?'Visa färre':'Show fewer'):(sv?`Visa alla ${rows.length}`:`Show all ${rows.length}`);
 document.querySelectorAll('th button').forEach(b=>b.setAttribute('aria-sort',b.dataset.s===SORT?(DIR>0?'ascending':'descending'):'none'));
