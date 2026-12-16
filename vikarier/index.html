@@ -144,6 +144,15 @@ nav .w{flex-wrap:nowrap;min-height:60px}.logo{font-size:18px}.logo svg{width:26p
 #kalkyl.top .gate{margin-top:20px}
 @media(max-width:700px){#kalkyl.top{padding:40px 0}#kalkyl.top .calc{padding:18px;gap:22px}}
 .rg .hi{grid-column:1/-1}
+#kalkyl.top .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"inp res" "tune res";column-gap:40px;row-gap:16px;align-items:start}
+#kalkyl.top .calc .inp{grid-area:inp}
+#kalkyl.top .calc .res{grid-area:res}
+#kalkyl.top .calc .tune{grid-area:tune;display:flex;flex-direction:column;gap:16px;font-family:Nunito,system-ui,sans-serif}
+.tune details{border:0;padding:12px 0 0;border-top:1px solid var(--line);border-radius:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.empty{border:2px dashed var(--line);border-radius:12px;background:var(--cream);padding:40px 28px;text-align:center;color:var(--muted);min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.empty-h{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}.empty p{margin:0;font-size:15px}
+.empty .mb{display:none}
+@media(max-width:700px){#kalkyl.top .calc{grid-template-columns:minmax(0,1fr);grid-template-areas:"inp" "res" "tune"}.empty{min-height:0;padding:24px 18px}.empty .dk{display:none}.empty .mb{display:inline}#kalkyl.top .rg{grid-template-columns:minmax(0,1fr)}}
 .src2{display:block;font-size:12px;line-height:1.4;color:#64748B;margin-top:8px}.rg .src2{border-top:1px dashed var(--line);padding-top:6px}
 /* footer */
   .footer{
@@ -282,6 +291,8 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#F8FAFF}tbody tr.sel{backgroun
 <label><span class="sv">Skola</span><span class="en">School</span><select id="school"></select></label>
 </div>
 <div class="kinfo" id="kinfo"></div>
+</div>
+<div class="tune">
 <label><span class="sv">Antal lärare – stämmer inte vår uppskattning? Fyll i ert eget för en mer träffsäker uppskattning.</span><span class="en">Teachers – our estimate not right? Enter your own for a more accurate estimate.</span><input id="own" type="number" min="1" max="5000" inputmode="numeric"></label>
 <div class="row mhide" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <label><span class="sv">Sjukfrånvaro %</span><span class="en">Sick leave %</span><input id="sick" type="number" step="0.1" min="0" max="30"></label>
@@ -294,6 +305,8 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#F8FAFF}tbody tr.sel{backgroun
 </details>
 </div>
 <div class="res">
+<div class="empty" id="rEmpty"><div class="empty-h"><span class="sv">Välj din region eller skola</span><span class="en">Choose your region or school</span></div><p><span class="sv">Välj län och kommun, eller sök på din skola <span class="dk">till vänster</span><span class="mb">ovan</span>, så visas resultatet här.</span><span class="en">Pick a county and municipality, or search for your school <span class="dk">on the left</span><span class="mb">above</span>, and the results show here.</span></p></div>
+<div id="rBody">
 <span id="ownTag" class="pill" style="background:#E5F7EC;display:none;margin-bottom:10px"><span class="sv">Ert lärarantal</span><span class="en">Your teacher count</span></span>
 <h3 id="rTitle" style="font-size:22px">–</h3>
 <p class="note" style="margin-top:6px"><span id="rSub">–</span> <span class="tip"><button type="button" class="qm" aria-label="Så har vi räknat" aria-describedby="rSrc">?</button><span class="pop" role="tooltip" id="rSrc"></span></span></p>
@@ -303,6 +316,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#F8FAFF}tbody tr.sel{backgroun
 <div><b id="rDays">–</b><span class="sv">lärardagar borta pga sjukdom</span><span class="en">teacher days lost to sickness</span><span class="tip"><button type="button" class="qm" aria-label="Så har vi räknat" aria-describedby="sDays">?</button><span class="pop" role="tooltip" id="sDays"></span></span></div>
 </div>
 <p class="note" style="margin-top:16px"><span class="sv">Med Frånvarokollen ser du de verkliga siffrorna i realtid i stället för en uppskattning, och mycket mer.</span><span class="en">With Frånvarokollen you see the real figures in real time instead of an estimate, plus much more.</span></p>
+</div>
 </div>
 </div>
 <div class="gate" id="gate">
@@ -492,6 +506,7 @@ const own=OWNPAGE[k.n];
 $('kinfo').innerHTML=`<b>${esc(k.n)}</b> · ${k.s.length} ${sv?'skolor':'schools'} · ${nf(k.p)} ${sv?'elever':'pupils'} · ${pc(k.q)} ${sv?'behöriga':'qualified'} · ${sv?'sjukfrånvaro':'sick leave'} ${k.k!=null?pc(k.k):(sv?'ej publicerad (riktvärde '+pc(DEF)+')':'not published (guide '+pc(DEF)+')')}`+(own?` · <a href="${own}">${sv?'Kommunens egen sida →':'Municipality page →'}</a>`:'')}
 function run(){
 const {l,k,sc,li,ki,si}=cur(),sv=L==='sv';
+{const none=li<0;$('rEmpty').style.display=none?'':'none';$('rBody').style.display=none?'none':''}
 const base=sc?sc[1]/k.ppt:(k?k.p/k.ppt:agg(scopeKs(l)).t);
 const ot=OWN&&OWN.key===li+':'+ki+':'+si?OWN.t:0;
 let e;
