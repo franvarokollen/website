@@ -24,7 +24,7 @@ PAGES = {
         "cta_eyebrow": "KOM IGÅNG", "cta_title": f"Vill ni se hur {FK} fungerar på er skola?",
         "cta_text": "Hösten 2026 bjuder vi in 15 partnerskolor som formar verktyget tillsammans med oss.",
         "cta_primary": "Ansök om partnerplats", "cta_primary_href": "/bli-partnerskola",
-        "cta_secondary": "Läs våra guider", "cta_secondary_href": "/guider/",
+        "cta_secondary": "Gå med nu", "cta_secondary_href": "/#ga-med",
         "crumbs": [("Start", "/"), ("Vanliga frågor", "/vanliga-fragor")],
     },
     "en": {
@@ -37,7 +37,7 @@ PAGES = {
         "cta_eyebrow": "GET STARTED", "cta_title": f"Want to see how {FK} would work at your school?",
         "cta_text": "In autumn 2026 we are inviting 15 partner schools to shape the tool together with us.",
         "cta_primary": "Apply for a partner place", "cta_primary_href": "/en/partner-schools",
-        "cta_secondary": "Read our guides (Swedish)", "cta_secondary_href": "/guider/",
+        "cta_secondary": "Join now", "cta_secondary_href": "/en/#ga-med",
         "crumbs": [("Home", "/en/"), ("FAQ", "/en/faq")],
     },
 }

@@ -1082,6 +1082,29 @@
     var successView = document.getElementById('modalSuccess');
     var formError   = document.getElementById('formError');
 
+    // the form is written in Swedish in the HTML; swap the texts on the English pages
+    var EN = document.documentElement.lang === 'en';
+    if(modal && EN){
+      var put = function(sel, text){ var el = modal.querySelector(sel); if(el) el.firstChild.nodeValue = text; };
+      put('.modal-header .eyebrow', 'JOIN NOW');
+      put('#modalTitle', 'Register interest for your school');
+      put('.modal-header p:not(.eyebrow)', 'Fill in the form and we will contact you to get started.');
+      put('label[for="f_namn"]', 'Name ');
+      put('label[for="f_skola"]', 'School ');
+      put('label[for="f_epost"]', 'Email address ');
+      put('label[for="f_kommentarer"]', 'Comments');
+      put('#formSubmit', 'Register interest \u2192');
+      put('.form-note', 'We only use your details to contact you about your request.');
+      put('.modal-success h3', 'Thank you for your interest!');
+      put('.modal-success p', 'We will be in touch shortly to book a walkthrough tailored to your school.');
+      put('#closeSuccess', 'Close');
+      document.getElementById('closeModal').setAttribute('aria-label', 'Close');
+      document.getElementById('f_namn').placeholder = 'First and last name';
+      document.getElementById('f_skola').placeholder = 'Name of your school';
+      document.getElementById('f_epost').placeholder = 'name@school.se';
+      document.getElementById('f_kommentarer').placeholder = 'Tell us about your school, number of pupils, current system\u2026';
+    }
+
     function openModal(){
       modal.classList.add('open');
       document.body.style.overflow='hidden';
@@ -1106,14 +1129,14 @@
       var skola = document.getElementById('f_skola').value.trim();
       var epost = document.getElementById('f_epost').value.trim();
       if(!namn||!skola||!epost){
-        formError.textContent='Fyll i namn, skola och e-postadress.';
+        formError.textContent=(EN ? 'Please fill in your name, school and email address.' : 'Fyll i namn, skola och e-postadress.');
         formError.style.display='block'; return;
       }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)){
-        formError.textContent='Ange en giltig e-postadress.';
+        formError.textContent=(EN ? 'Please enter a valid email address.' : 'Ange en giltig e-postadress.');
         formError.style.display='block'; return;
       }
-      this.disabled=true; this.textContent='Skickar…';
+      this.disabled=true; this.textContent=(EN ? 'Sending…' : 'Skickar…');
       var FORM='1FAIpQLSc4H2Lfo2gGYckgB37qVxcP1mqAqLNM7yfTvXqBX9KrASjnDw';
       var body=new URLSearchParams({
         'entry.1366650426':namn,'entry.208385686':skola,'entry.3578072':epost,
@@ -1128,10 +1151,10 @@
         formBody.style.display='none';
         successView.classList.add('show');
       }catch(err){
-        formError.textContent='Något gick fel. Mejla oss på info@franvarokollen.com.';
+        formError.textContent=(EN ? 'Something went wrong. Email us at info@franvarokollen.com.' : 'Något gick fel. Mejla oss på info@franvarokollen.com.');
         formError.style.display='block';
         this.disabled=false;
-        this.textContent='Anmäl intresse →';
+        this.textContent=(EN ? 'Register interest →' : 'Anmäl intresse →');
       }
     });
   });

@@ -243,6 +243,10 @@
   }
   .hero-eyebrow{color:#7FB6FF;margin-bottom:18px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  /* hero: log in + join side by side, partner button full width below */
+  .hero-ctas-3{display:grid;grid-template-columns:1fr 1fr;max-width:420px}
+  .hero-ctas-3 .btn{justify-content:center}
+  .hero-ctas-3 .btn-red{grid-column:1/-1}
   .hero-trust{
     display:flex;gap:24px;flex-wrap:wrap;
     padding-top:24px;
@@ -850,8 +854,9 @@
       <p class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">SYSTEM FÖR SKOLANS PERSONALFRÅNVARO OCH BEMANNING</p>
       <h1 data-i18n="hero.title">En sjukanmälan ändrar planen. <span class="accent">Behåll kontrollen.</span></h1>
       <p class="hero-lead" data-i18n="hero.lead"><span translate=no class=notranslate>Frånvarokollen</span> samlar frånvaro, bemanning och uppföljning i ett system. Se vilka lektioner som påverkas, samordna vem som täcker upp och följ vad frånvaron innebär för personalens arbetsbelastning och skolans kostnader.</p>
-      <div class="hero-ctas">
+      <div class="hero-ctas hero-ctas-3">
         <a class="btn btn-primary" href="https://app.franvarokollen.com" data-i18n="hero.cta_primary">Logga in →</a>
+        <button type="button" class="btn btn-ghost" data-waitlist data-i18n="nav.login">Gå med nu</button>
         <a class="btn btn-red" href="/bli-partnerskola" data-i18n="hero.cta_secondary">Anmäl intresse som partnerskola</a>
       </div>
       <div class="hero-trust">
@@ -1231,7 +1236,7 @@
       <p data-i18n="contact.lead">Vi visar hur <span translate=no class=notranslate>Frånvarokollen</span> kan användas utifrån er skolas storlek, system och arbetssätt. Hör av er så bokar vi en kort genomgång.</p>
       <div class="hero-ctas" style="justify-content:center">
         <a class="btn btn-red" href="/bli-partnerskola" data-i18n="contact.cta_primary">Anmäl intresse som partnerskola</a>
-        <a class="btn btn-secondary" href="https://app.franvarokollen.com" data-i18n="contact.cta_secondary">Logga in</a>
+        <button type="button" class="btn btn-secondary" data-waitlist data-i18n="nav.login">Gå med nu</button>
       </div>
       <div class="contact-meta">
         <span><strong data-i18n="contact.email_label">E-post:</strong> info@franvarokollen.com</span>
@@ -1358,7 +1363,7 @@
 
       'contact.eyebrow':'KOM IGÅNG','contact.title':'Vill ni se hur <span translate=no class=notranslate>Frånvarokollen</span> fungerar på er skola?',
       'contact.lead':'Vi visar hur <span translate=no class=notranslate>Frånvarokollen</span> kan användas utifrån er skolas storlek, system och arbetssätt. Hör av er så bokar vi en kort genomgång.',
-      'contact.cta_primary':'Anmäl intresse som partnerskola','contact.cta_secondary':'Logga in',
+      'contact.cta_primary':'Anmäl intresse som partnerskola',
       'vd.eyebrow':'VD HAR ORDET','vd.quote':'&#8221;Rätt vuxen på rätt plats vid rätt tid.&#8221;','vd.attr':'Ibrahim Amdaouech, VD & medgrundare','vd.cta':'Läs hela texten →',
       'contact.email_label':'E-post:','contact.phone_label':'Telefon:','contact.location_label':'Plats:',
       'footer.tagline':'Frånvaro och bemanning gjort enkelt för svenska skolor.',
@@ -1434,7 +1439,7 @@
 
       'contact.eyebrow':'GET STARTED','contact.title':'Want to see how <span translate=no class=notranslate>Frånvarokollen</span> would work at your school?',
       'contact.lead':'We\'ll show how <span translate=no class=notranslate>Frånvarokollen</span> can be used based on your school\'s size, systems and ways of working. Get in touch and we\'ll book a short walkthrough.',
-      'contact.cta_primary':'Register interest as a partner school','contact.cta_secondary':'Log in',
+      'contact.cta_primary':'Register interest as a partner school',
       'vd.eyebrow':'A WORD FROM OUR CEO','vd.quote':'&#8220;The right adult in the right place at the right time.&#8221;','vd.attr':'Ibrahim Amdaouech, CEO & co-founder','vd.cta':'Read the full letter →',
       'contact.email_label':'Email:','contact.phone_label':'Phone:','contact.location_label':'Location:',
       'footer.tagline':'Absence and staffing made simple for Swedish schools.',
@@ -1642,6 +1647,29 @@
     var successView = document.getElementById('modalSuccess');
     var formError   = document.getElementById('formError');
 
+    // the form is written in Swedish in the HTML; swap the texts on the English pages
+    var EN = document.documentElement.lang === 'en';
+    if(modal && EN){
+      var put = function(sel, text){ var el = modal.querySelector(sel); if(el) el.firstChild.nodeValue = text; };
+      put('.modal-header .eyebrow', 'JOIN NOW');
+      put('#modalTitle', 'Register interest for your school');
+      put('.modal-header p:not(.eyebrow)', 'Fill in the form and we will contact you to get started.');
+      put('label[for="f_namn"]', 'Name ');
+      put('label[for="f_skola"]', 'School ');
+      put('label[for="f_epost"]', 'Email address ');
+      put('label[for="f_kommentarer"]', 'Comments');
+      put('#formSubmit', 'Register interest \u2192');
+      put('.form-note', 'We only use your details to contact you about your request.');
+      put('.modal-success h3', 'Thank you for your interest!');
+      put('.modal-success p', 'We will be in touch shortly to book a walkthrough tailored to your school.');
+      put('#closeSuccess', 'Close');
+      document.getElementById('closeModal').setAttribute('aria-label', 'Close');
+      document.getElementById('f_namn').placeholder = 'First and last name';
+      document.getElementById('f_skola').placeholder = 'Name of your school';
+      document.getElementById('f_epost').placeholder = 'name@school.se';
+      document.getElementById('f_kommentarer').placeholder = 'Tell us about your school, number of pupils, current system\u2026';
+    }
+
     function openModal(){
       modal.classList.add('open');
       document.body.style.overflow='hidden';
@@ -1668,14 +1696,14 @@
       var skola = document.getElementById('f_skola').value.trim();
       var epost = document.getElementById('f_epost').value.trim();
       if(!namn||!skola||!epost){
-        formError.textContent='Fyll i namn, skola och e-postadress.';
+        formError.textContent=(EN ? 'Please fill in your name, school and email address.' : 'Fyll i namn, skola och e-postadress.');
         formError.style.display='block'; return;
       }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)){
-        formError.textContent='Ange en giltig e-postadress.';
+        formError.textContent=(EN ? 'Please enter a valid email address.' : 'Ange en giltig e-postadress.');
         formError.style.display='block'; return;
       }
-      this.disabled=true; this.textContent='Skickar…';
+      this.disabled=true; this.textContent=(EN ? 'Sending…' : 'Skickar…');
       var FORM='1FAIpQLSc4H2Lfo2gGYckgB37qVxcP1mqAqLNM7yfTvXqBX9KrASjnDw';
       var body=new URLSearchParams({
         'entry.1366650426':namn,'entry.208385686':skola,'entry.3578072':epost,
@@ -1690,10 +1718,10 @@
         formBody.style.display='none';
         successView.classList.add('show');
       }catch(err){
-        formError.textContent='Något gick fel. Mejla oss på info@franvarokollen.com.';
+        formError.textContent=(EN ? 'Something went wrong. Email us at info@franvarokollen.com.' : 'Något gick fel. Mejla oss på info@franvarokollen.com.');
         formError.style.display='block';
         this.disabled=false;
-        this.textContent='Anmäl intresse →';
+        this.textContent=(EN ? 'Register interest →' : 'Anmäl intresse →');
       }
     });
   });
