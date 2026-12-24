@@ -246,10 +246,9 @@
   }
   .hero-eyebrow{color:#7FB6FF;margin-bottom:18px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-  /* hero: log in + join side by side, partner button full width below */
-  .hero-ctas-3{display:grid;grid-template-columns:1fr 1fr;max-width:420px}
-  .hero-ctas-3 .btn{justify-content:center}
-  .hero-ctas-3 .btn-red{grid-column:1/-1}
+  /* hero: log in + join side by side, same width */
+  .hero-ctas-2{display:grid;grid-template-columns:1fr 1fr;max-width:420px}
+  .hero-ctas-2 .btn{justify-content:center}
   .hero-trust{
     display:flex;gap:24px;flex-wrap:wrap;
     padding-top:24px;
@@ -857,10 +856,9 @@
       <p class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">SYSTEM FOR SCHOOL STAFF ABSENCE AND STAFFING</p>
       <h1 data-i18n="hero.title">One sick call changes the plan. <span class="accent">Stay in control.</span></h1>
       <p class="hero-lead" data-i18n="hero.lead"><span translate=no class=notranslate>Frånvarokollen</span> brings absence, staffing and follow-up together in one system. See which lessons are affected, coordinate who covers, and follow what absence means for staff workload and school costs.</p>
-      <div class="hero-ctas hero-ctas-3">
+      <div class="hero-ctas hero-ctas-2">
         <a class="btn btn-primary" href="https://app.franvarokollen.com" data-i18n="hero.cta_primary">Log in →</a>
-        <button type="button" class="btn btn-ghost" data-waitlist data-i18n="nav.login">Join now</button>
-        <a class="btn btn-red" href="/en/partner-schools" data-i18n="hero.cta_secondary">Register interest as a partner school</a>
+        <button type="button" class="btn btn-red" data-waitlist data-i18n="nav.login">Join now</button>
       </div>
       <div class="hero-trust">
         <span class="hero-trust-item"><span class="dot"></span><span data-i18n="hero.trust_1">All data stored within the EU</span></span>
@@ -929,7 +927,7 @@
         <p style="color:var(--muted);font-size:14px;margin-bottom:24px;font-style:italic" data-i18n="smart.note">The system suggests. You decide.</p>
         <p style="color:var(--ink);font-size:15px;font-weight:600;margin-bottom:24px" data-i18n="smart.notagency"><span translate=no class=notranslate>Frånvarokollen</span> is software, not a substitute agency. You use your own staff and your own substitutes – we help you coordinate them.</p>
 
-        <a class="btn btn-red" href="/en/partner-schools" data-i18n="smart.cta">Register interest as a partner school</a>
+        <button type="button" class="btn btn-red" data-waitlist data-i18n="nav.login">Join now</button>
       </div>
 
       <div class="smart-visual">
@@ -1238,8 +1236,7 @@
       <h2 data-i18n="contact.title">Want to see how <span translate=no class=notranslate>Frånvarokollen</span> would work at your school?</h2>
       <p data-i18n="contact.lead">We'll show how <span translate=no class=notranslate>Frånvarokollen</span> can be used based on your school's size, systems and ways of working. Get in touch and we'll book a short walkthrough.</p>
       <div class="hero-ctas" style="justify-content:center">
-        <a class="btn btn-red" href="/en/partner-schools" data-i18n="contact.cta_primary">Register interest as a partner school</a>
-        <button type="button" class="btn btn-secondary" data-waitlist data-i18n="nav.login">Join now</button>
+        <button type="button" class="btn btn-red" data-waitlist data-i18n="nav.login">Join now</button>
       </div>
       <div class="contact-meta">
         <span><strong data-i18n="contact.email_label">Email:</strong> info@franvarokollen.com</span>
@@ -1276,7 +1273,6 @@
         <ul>
           <li><a href="/en/about" data-i18n="footer.about">About</a></li>
           <li><a href="/guider/" data-i18n="footer.guides">Guides (in Swedish)</a></li>
-          <li><a href="/en/partner-schools" data-i18n="footer.partner">Become a partner school</a></li>
           <li><a href="#kontakt" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
@@ -1304,7 +1300,7 @@
       'hero.eyebrow':'SYSTEM FÖR SKOLANS PERSONALFRÅNVARO OCH BEMANNING',
       'hero.title':'En sjukanmälan ändrar planen. <span class="accent">Behåll kontrollen.</span>',
       'hero.lead':'<span translate=no class=notranslate>Frånvarokollen</span> samlar frånvaro, bemanning och uppföljning i ett system. Se vilka lektioner som påverkas, samordna vem som täcker upp och följ vad frånvaron innebär för personalens arbetsbelastning och skolans kostnader.',
-      'hero.cta_primary':'Logga in →','hero.cta_secondary':'Anmäl intresse som partnerskola',
+      'hero.cta_primary':'Logga in →',
       'hero.trust_1':'All data lagras inom EU','hero.trust_2':'Anpassat för GDPR','hero.trust_3':'Inloggning via Google & Microsoft',
       'partners.label':'Stolta över att arbeta med skolor och kommuner runt om i Sverige',
 
@@ -1316,7 +1312,6 @@
       'smart.c3.title':'Matchar ämne och klass','smart.c3.body':'Till exempel ämne, klass och tidigare erfarenhet när det är relevant.',
       'smart.note':'Systemet föreslår. Du bestämmer.',
       'smart.notagency':'<span translate=no class=notranslate>Frånvarokollen</span> är ett system, inte en vikarieförmedling. Ni använder er egen personal och era egna vikarier – vi hjälper er samordna dem.',
-      'smart.cta':'Anmäl intresse som partnerskola',
       'smart.viz.title':'Behöver täckas','smart.viz.context':'7B · 09:30–10:15',
       'smart.viz.btn':'Föreslå täckning','smart.viz.pick':'Välj',
       'smart.viz.r1_meta':'Ingen lektion · senior',
@@ -1366,12 +1361,11 @@
 
       'contact.eyebrow':'KOM IGÅNG','contact.title':'Vill ni se hur <span translate=no class=notranslate>Frånvarokollen</span> fungerar på er skola?',
       'contact.lead':'Vi visar hur <span translate=no class=notranslate>Frånvarokollen</span> kan användas utifrån er skolas storlek, system och arbetssätt. Hör av er så bokar vi en kort genomgång.',
-      'contact.cta_primary':'Anmäl intresse som partnerskola',
       'vd.eyebrow':'VD HAR ORDET','vd.quote':'&#8221;Rätt vuxen på rätt plats vid rätt tid.&#8221;','vd.attr':'Ibrahim Amdaouech, VD & medgrundare','vd.cta':'Läs hela texten →',
       'contact.email_label':'E-post:','contact.phone_label':'Telefon:','contact.location_label':'Plats:',
       'footer.tagline':'Frånvaro och bemanning gjort enkelt för svenska skolor.',
       'footer.product':'Produkt','footer.company':'Företag','footer.legal':'Juridik',
-      'footer.guides':'Guider','footer.about':'Om oss','footer.partner':'Bli partnerskola',
+      'footer.guides':'Guider','footer.about':'Om oss',
       'footer.terms':'Användarvillkor','footer.privacy':'Integritetspolicy','footer.cookies':'Cookiepolicy',
       'footer.org':'Org.nr: 559585-6450 · Momsreg.nr: SE559585645001 · Engelbrektsvägen 29, 177 51 Järfälla','footer.made':'Byggd i Sverige'
     },
@@ -1380,7 +1374,7 @@
       'hero.eyebrow':'SYSTEM FOR SCHOOL STAFF ABSENCE AND STAFFING',
       'hero.title':'One sick call changes the plan. <span class="accent">Stay in control.</span>',
       'hero.lead':'<span translate=no class=notranslate>Frånvarokollen</span> brings absence, staffing and follow-up together in one system. See which lessons are affected, coordinate who covers, and follow what absence means for staff workload and school costs.',
-      'hero.cta_primary':'Log in →','hero.cta_secondary':'Register interest as a partner school',
+      'hero.cta_primary':'Log in →',
       'hero.trust_1':'All data stored within the EU','hero.trust_2':'GDPR-aligned','hero.trust_3':'Sign in with Google & Microsoft',
       'partners.label':'Proud to work with schools and municipalities across Sweden',
 
@@ -1392,7 +1386,6 @@
       'smart.c3.title':'Matches subject and class','smart.c3.body':'Things like subject, class and prior experience when relevant.',
       'smart.note':'The system suggests. You decide.',
       'smart.notagency':'<span translate=no class=notranslate>Frånvarokollen</span> is software, not a substitute agency. You use your own staff and your own substitutes – we help you coordinate them.',
-      'smart.cta':'Register interest as a partner school',
       'smart.viz.title':'Needs cover','smart.viz.context':'7B · 09:30–10:15',
       'smart.viz.btn':'Suggest cover','smart.viz.pick':'Pick',
       'smart.viz.r1_meta':'No lesson · senior',
@@ -1442,12 +1435,11 @@
 
       'contact.eyebrow':'GET STARTED','contact.title':'Want to see how <span translate=no class=notranslate>Frånvarokollen</span> would work at your school?',
       'contact.lead':'We\'ll show how <span translate=no class=notranslate>Frånvarokollen</span> can be used based on your school\'s size, systems and ways of working. Get in touch and we\'ll book a short walkthrough.',
-      'contact.cta_primary':'Register interest as a partner school',
       'vd.eyebrow':'A WORD FROM OUR CEO','vd.quote':'&#8220;The right adult in the right place at the right time.&#8221;','vd.attr':'Ibrahim Amdaouech, CEO & co-founder','vd.cta':'Read the full letter →',
       'contact.email_label':'Email:','contact.phone_label':'Phone:','contact.location_label':'Location:',
       'footer.tagline':'Absence and staffing made simple for Swedish schools.',
       'footer.product':'Product','footer.company':'Company','footer.legal':'Legal',
-      'footer.guides':'Guides (in Swedish)','footer.about':'About','footer.partner':'Become a partner school',
+      'footer.guides':'Guides (in Swedish)','footer.about':'About',
       'footer.terms':'Terms of Service','footer.privacy':'Privacy Policy','footer.cookies':'Cookie Policy',
       'footer.org':'Org.no: 559585-6450 · VAT no: SE559585645001 · Engelbrektsvägen 29, 177 51 Järfälla, Sweden','footer.made':'Made in Sweden'
     }

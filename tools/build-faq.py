@@ -22,9 +22,9 @@ PAGES = {
         "lead": f"Kort och rakt om vad {FK} är, hur det fungerar och vad som gäller kring data och inloggning. Saknar ni något? Mejla <a href=\"mailto:info@franvarokollen.com\">info@franvarokollen.com</a>.",
         "back": "Tillbaka till startsidan", "back_href": "/",
         "cta_eyebrow": "KOM IGÅNG", "cta_title": f"Vill ni se hur {FK} fungerar på er skola?",
-        "cta_text": "Hösten 2026 bjuder vi in 15 partnerskolor som formar verktyget tillsammans med oss.",
-        "cta_primary": "Ansök om partnerplats", "cta_primary_href": "/bli-partnerskola",
-        "cta_secondary": "Gå med nu", "cta_secondary_href": "/#ga-med",
+        "cta_text": "Lämna era uppgifter så hör vi av oss och bokar en kort genomgång.",
+        "cta_primary": "Gå med nu", "cta_primary_href": "/#ga-med",
+        "cta_secondary": "Läs våra guider", "cta_secondary_href": "/guider/",
         "crumbs": [("Start", "/"), ("Vanliga frågor", "/vanliga-fragor")],
     },
     "en": {
@@ -35,9 +35,9 @@ PAGES = {
         "lead": f"Short, plain answers about what {FK} is, how it works and what applies to data and sign-in. Missing something? Email <a href=\"mailto:info@franvarokollen.com\">info@franvarokollen.com</a>.",
         "back": "Back to homepage", "back_href": "/en/",
         "cta_eyebrow": "GET STARTED", "cta_title": f"Want to see how {FK} would work at your school?",
-        "cta_text": "In autumn 2026 we are inviting 15 partner schools to shape the tool together with us.",
-        "cta_primary": "Apply for a partner place", "cta_primary_href": "/en/partner-schools",
-        "cta_secondary": "Join now", "cta_secondary_href": "/en/#ga-med",
+        "cta_text": "Leave your details and we will get in touch to book a short walkthrough.",
+        "cta_primary": "Join now", "cta_primary_href": "/en/#ga-med",
+        "cta_secondary": "Read our guides (Swedish)", "cta_secondary_href": "/guider/",
         "crumbs": [("Home", "/en/"), ("FAQ", "/en/faq")],
     },
 }
@@ -136,7 +136,7 @@ def build(lang, cfg, faq, head, nav, footer, en_dict):
     <h2>{cfg['cta_title']}</h2>
     <p>{cfg['cta_text']}</p>
     <div class="hero-ctas">
-      <a class="btn btn-red" href="{cfg['cta_primary_href']}">{cfg['cta_primary']} →</a>
+      <a class="btn btn-red" href="{cfg['cta_primary_href']}">{cfg['cta_primary']}</a>
       <a class="btn btn-secondary" href="{cfg['cta_secondary_href']}">{cfg['cta_secondary']}</a>
     </div>
   </div>

@@ -4,14 +4,13 @@ build-en.py - generates the server-rendered English pages under /en/ from the
 Swedish source pages, so Google can index the English content on its own URLs
 (with hreflang), instead of only seeing the client-side language toggle.
 
-Run after editing index.html, om-oss.html or bli-partnerskola.html:
+Run after editing index.html or om-oss.html:
 
     python3 tools/build-en.py
 
 Outputs (committed to the repo, Cloudflare Pages serves them as static files):
     en/index.html             ← index.html
     en/about.html             ← om-oss.html
-    en/partner-schools.html   ← bli-partnerskola.html
 
 What it does per page:
   - applies translations.en to every [data-i18n] element (same dictionary the
@@ -46,26 +45,11 @@ PAGES = {
         "description": "Frånvarokollen Sverige AB was founded by people who have worked in schools themselves. CEO Ibrahim Amdaouech on why we built a system for absence, substitutes and staffing.",
         "og_description": "Behind every gap in the schedule is a pupil's school day. CEO Ibrahim Amdaouech on why we built Frånvarokollen.",
     },
-    "bli-partnerskola.html": {
-        "out": "en/partner-schools.html",
-        "sv_url": "/bli-partnerskola", "en_url": "/en/partner-schools",
-        "title": "Partnerplatsen – become a partner school | Frånvarokollen",
-        "description": "We are inviting 15 schools to build Frånvarokollen together with us – as partner schools, not just customers. Open to schools across Sweden.",
-        "og_description": "15 places. Open to schools across Sweden. Shape Frånvarokollen from the inside.",
-        # JSON-LD strings that are Swedish in the source and need English wording here
-        "ld_swaps": {
-            '"name": "Ilda i Stenungsunds kommun om Frånvarokollen"':
-                '"name": "Ilda in Stenungsunds kommun on Frånvarokollen"',
-            '"description": "Ilda, som arbetar i en skola i Stenungsunds kommun, berättar hur Frånvarokollen ger bättre överblick, sparar tid och minskar stressen på morgonen."':
-                '"description": "Ilda, who works at a school in Stenungsunds kommun, explains how Frånvarokollen gives a better overview, saves time and reduces morning stress. The film is in Swedish."',
-        },
-    },
 }
 
 LINK_MAP = {
     'href="/"': 'href="/en/"',
     'href="/om-oss"': 'href="/en/about"',
-    'href="/bli-partnerskola"': 'href="/en/partner-schools"',
     'href="/anvandarvillkor"': 'href="/terms"',
     'href="/vanliga-fragor"': 'href="/en/faq"',
 }
@@ -147,7 +131,6 @@ def build_en(src_name, cfg, src):
     s = s.replace('/hero-sv.mp4', '/hero-en.mp4').replace('/hero-poster-sv.jpg', '/hero-poster-en.jpg')
     # the EN blocks carry an <h2> in the source (so the SV page has one h1); promote it here
     s = s.replace('<h2 class="vd-headline">', '<h1 class="vd-headline">').replace('</h2>', '</h1>', 1) if '<h2 class="vd-headline">' in s else s
-    s = s.replace('<h2 class="pk-title">Partnerplatsen</h2>', '<h1>Partnerplatsen</h1>')
 
     # ---- head ----
     s = re.sub(r"<title>.*?</title>", f"<title>{cfg['title']}</title>", s, count=1, flags=re.S)
@@ -177,7 +160,6 @@ def build_en(src_name, cfg, src):
         s = re.sub(r'("name": ")[^"]*(",\n      "inLanguage": ")sv-SE(")', rf'\g<1>{cfg["title"]}\2en\3', s, count=1)
         s = s.replace('"name": "Start", "item": "https://franvarokollen.com/"', '"name": "Home", "item": "https://franvarokollen.com/en/"')
         s = s.replace('"name": "Om oss", "item": "https://franvarokollen.com/om-oss"', '"name": "About us", "item": "https://franvarokollen.com/en/about"')
-        s = s.replace('"name": "Partnerplatsen", "item": "https://franvarokollen.com/bli-partnerskola"', '"name": "Partnerplatsen", "item": "https://franvarokollen.com/en/partner-schools"')
 
     # ---- links ----
     for a, b in LINK_MAP.items():

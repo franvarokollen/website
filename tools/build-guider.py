@@ -80,7 +80,7 @@ ARTICLES = [
   <li><strong>Följ upp per månad.</strong> Vilka veckor, ämnen och arbetslag drar mest? Mönstren är ofta tydliga när man väl mäter.</li>
   <li><strong>Fördela jämnare.</strong> Om belastningen syns kan den styras. Det är också ett arbetsmiljöargument, inte bara ett ekonomiskt.</li>
 </ul>
-<p>{FK} gör exakt den här uppföljningen automatiskt – varje täckt lektion loggas som intern eller extern, och rektor får kostnad, belastning och mönster i en översikt. <a href="/bli-partnerskola">Läs mer om hur ni blir partnerskola</a>.</p>
+<p>{FK} gör exakt den här uppföljningen automatiskt – varje täckt lektion loggas som intern eller extern, och rektor får kostnad, belastning och mönster i en översikt.</p>
 """,
     },
     {
@@ -191,7 +191,7 @@ ARTICLES = [
 </table>
 
 <h2>Vår rekommendation</h2>
-<p>Börja med att mäta en månad: hur många lektioner täcktes, av vem, och hur lång tid tog morgonen? Om siffrorna gör er obekväma har ni ert svar. {FK} är ett fristående vikariesystem byggt av personer som arbetat i svensk skola, med data inom EU, inloggning via Google och Microsoft och en uppföljning som rektor faktiskt kan använda. Under hösten 2026 bjuder vi in 15 skolor som <a href="/bli-partnerskola">partnerskolor</a> – ett sätt att prova på riktigt, med er egen personal, och påverka hur verktyget utvecklas.</p>
+<p>Börja med att mäta en månad: hur många lektioner täcktes, av vem, och hur lång tid tog morgonen? Om siffrorna gör er obekväma har ni ert svar. {FK} är ett fristående vikariesystem byggt av personer som arbetat i svensk skola, med data inom EU, inloggning via Google och Microsoft och en uppföljning som rektor faktiskt kan använda.</p>
 """,
     },
 ]
