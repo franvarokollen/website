@@ -6,3 +6,6 @@
 # Public demo removed December 2026: send old links to the homepage.
 /demo            /                   301
 /demo/*          /                   301
+# Partner-school page removed December 2026.
+/bli-partnerskola     /      301
+/en/partner-schools   /en/   301
