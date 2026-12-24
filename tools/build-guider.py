@@ -232,6 +232,10 @@ EXTRA_CSS = """
   .guide-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
   .guide-card h2{margin:6px 0 10px!important;padding:0!important;border:0!important;font-size:22px!important}
   .guide-card p{margin:0;color:var(--muted)}
+  .guide-cta{margin-top:56px;padding:32px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center}
+  .guide-cta h2{border:0!important;padding:0!important;margin:0 0 10px!important}
+  .guide-cta p{color:var(--muted);margin:0 0 22px}
+  .policy-wrap .guide-cta .btn{color:#fff;text-decoration:none}
   .guide-more{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
   .guide-more h2{border:0!important;padding-top:0!important;margin-top:0!important}
   .guide-more ul{list-style:none;margin:0;padding:0}
@@ -290,6 +294,11 @@ def main():
     <h1>{a['h1']}</h1>
 {a['body']}
   </article>
+  <div class="guide-cta">
+    <h2>Vill du se hur det kan fungera på din skola?</h2>
+    <p>Lämna dina uppgifter så hör vi av oss.</p>
+    <a class="btn btn-red" href="/#ga-med">Gå med nu</a>
+  </div>
   <aside class="guide-more">
     <h2>Fler guider</h2>
     <ul>{''.join(f'<li><a href="/guider/{o["slug"]}">{o["h1"]}</a></li>' for o in others)}</ul>
