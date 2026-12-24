@@ -96,7 +96,7 @@ export function renderMarkdown(md) {
 // ── Full page template ───────────────────────────────────────
 // Shell is verbatim from integritetspolicy.html:
 //   - <head>: same charset/viewport/favicon data-URI/font links/inlined <style>
-//   - <body>: same .nav header (sticky, full logo SVG, nav-links, lang switcher,
+//   - <body>: same .nav header (not sticky; full logo SVG, lang switcher,
 //             login btn, mobile menu toggle)
 //   - Content in .policy-wrap > <h1> + .policy-meta + rendered body
 //   - No <footer> element (integritetspolicy.html has none)
@@ -122,7 +122,6 @@ export function renderLegalPage({
     : `Version ${escapeHtml(version)} &middot; Last updated ${escapeHtml(effectiveDate)}`;
 
   const backLabel  = isSv ? "← Tillbaka till startsidan" : "← Back to homepage";
-  const loginLabel = isSv ? "Gå med nu" : "Join now";
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -211,20 +210,12 @@ export function renderLegalPage({
   .btn-red{background:var(--red);color:#fff;box-shadow:0 2px 10px rgba(220,38,38,0.3)}
 
   /* ---------- nav ---------- */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(246,244,239,0.85);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
+  /* logo and SV/EN sit on the page itself and scroll away with it */
+  .nav{position:relative}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy)}
   .brand-logo{height:36px;width:auto;display:block}
   .brand-logo-light{height:32px}
-  .nav-links{display:flex;gap:28px;align-items:center}
-  .nav-links a{font-weight:600;font-size:14px;color:var(--ink);opacity:0.75;transition:opacity .15s}
-  .nav-links a:hover{opacity:1;color:var(--navy)}
   .nav-actions{display:flex;align-items:center;gap:12px}
   .lang{
     display:flex;
@@ -242,26 +233,9 @@ export function renderLegalPage({
     transition:all .15s;
   }
   .lang button.active{background:var(--navy);color:#fff}
-  .nav-login{
-    padding:10px 18px;
-    background:var(--red);
-    color:#fff;
-    border:none;
-    border-radius:7px;
-    font-weight:700;
-    font-size:14px;
-    box-shadow:0 2px 10px rgba(220,38,38,0.28);
-    transition:transform .15s,box-shadow .15s;
-    cursor:pointer;
-  }
-  .nav-login:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(220,38,38,0.38)}
-  .nav-toggle{display:none;width:40px;height:40px;border-radius:8px;background:var(--cream-deep);align-items:center;justify-content:center}
-  .nav-toggle svg{width:20px;height:20px}
 
   /* ---------- responsive ---------- */
   @media (max-width:640px){
-    .nav-links{display:none}
-    .nav-toggle{display:flex}
     .container{padding:0 20px}
   }
 
@@ -382,7 +356,6 @@ export function renderLegalPage({
         <button class="${isSv ? "active" : ""}" data-lang-btn="sv" aria-pressed="${isSv}">SV</button>
         <button class="${!isSv ? "active" : ""}" data-lang-btn="en" aria-pressed="${!isSv}">EN</button>
       </div>
-      <button class="nav-login">${loginLabel}</button>
     </div>
   </div>
 </header>
