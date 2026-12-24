@@ -3,3 +3,6 @@
 /cookie-policy   /cookies            301
 /cookiepolicy    /cookies            301
 /privacy         /integritetspolicy  301
+# Public demo removed December 2026: send old links to the homepage.
+/demo            /                   301
+/demo/*          /                   301
